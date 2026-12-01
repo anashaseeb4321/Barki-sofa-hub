@@ -607,3 +607,12 @@
     document.head.appendChild(s);
   } catch (e) { /* the helper is optional - never break the page */ }
 })();
+
+/* Green WhatsApp button (above the "Ask us" helper) lives in barki-wa.js. Loading it here puts it on every page. */
+(function () {
+  try {
+    var s = document.createElement('script');
+    s.src = 'barki-wa.js'; s.async = true;
+    document.head.appendChild(s);
+  } catch (e) { /* the WhatsApp button is optional - never break the page */ }
+})();
