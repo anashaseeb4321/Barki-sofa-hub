@@ -1426,6 +1426,49 @@ footer .foot-links a:hover::before{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.fx-cta__pic img,.fx-fav,.fx-fav__pic img,.fx-sw,footer .foot-links a::before{transition:none}}
 </style>
+<style id="phone-dec-2026">
+/* ===== Phone first screen — Dec 2026 (people arriving from Facebook/Instagram ads) =====
+   A. Cookie box is a slim strip at the bottom (Accept and Decline still equal, ICO guidance).
+   B. Product pages: price and order button sit straight under the photo.
+   D. Sofas show at once on phones (no fade-in while the page settles).
+   E. The menu row keeps its height, so nothing jumps when the search icon arrives. */
+@media(max-width:640px){
+  .cookiebar{bottom:8px;width:calc(100% - 16px);padding:10px 12px;gap:8px;border-radius:14px;font-size:.8rem}
+  .cookiebar:before{display:none}
+  .cookiebar p{font-size:.76rem;line-height:1.4}
+  .cookiebar__btns{gap:8px}
+  .cookiebar .btn{padding:8px 12px;font-size:.85rem}
+
+  .phead .eyebrow{display:none}
+  .phead h1{margin-top:0}
+  .phead p.lede{font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pgrid{gap:18px}
+  .pgrid>div:not(.pimg){display:flex;flex-direction:column}
+  .pgrid>div:not(.pimg)>*{order:5}
+  .pgrid>div:not(.pimg)>.price{order:1}
+  .pgrid>div:not(.pimg)>.btn{order:2;margin-top:10px}
+  .pgrid>div:not(.pimg)>.btn+p{order:3}
+
+  .rv-on .rv{opacity:1;translate:none;transition:none}
+
+  header .navlinks{min-height:44px}
+}
+/* C. Phones: the WhatsApp and "Ask us" buttons are smaller and still, so they don't cover the page */
+@media(max-width:640px){
+  html body #bwa-btn{width:50px;height:50px;right:16px;animation:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  html body #bwa-btn svg{width:26px;height:26px}
+  html body #bwa-btn::before,html body #bwa-btn::after,html body #bsh-btn::before,html body #bsh-btn::after{display:none;animation:none}
+  html body #bsh-btn{width:54px;height:54px;right:14px;animation:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  html body #bwa-bub{right:76px}
+}
+/* Phones: small labels raised to 12px so they're easy to read (Dec 2026) */
+@media(max-width:640px){
+  .pcard__cat,.pbadge,.fx-tag em,.hs__best,.usp-item span,.card .cb .eyebrow,.pcard__price small,.foot a .lbl,li>a>span.lbl,.foot-brand b small{font-size:12px}
+  .pgrid>div:not(.pimg)>.psold{order:1}
+}
+.psold{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+@media(max-width:640px){.rv{opacity:1!important;translate:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 

@@ -50,9 +50,20 @@
 
   /* Did this visit start from a Meta ad? (Meta adds ?fbclid=..., or use utm_source=meta in the ad link.) */
   var landedFromAd = /[?&](fbclid=|utm_source=(meta|facebook|fb|instagram|ig)(&|$))/i.test(location.search);
+  /* Which ad set they came from (utm_content in the ad link: corner, 3-2, u-shape, sofa-beds) */
+  var adLabel = (function () {
+    var m = location.search.match(/[?&]utm_content=([^&#]+)/i);
+    try { return m ? decodeURIComponent(m[1]).replace(/[^\w-]/g, '').slice(0, 24) : ''; } catch (e) { return ''; }
+  })();
   function rememberAd() {
-    if (landedFromAd && hasConsent()) { try { sessionStorage.setItem('bsh_src', 'meta'); } catch (e) {} }
+    if (landedFromAd && hasConsent()) { try { sessionStorage.setItem('bsh_src', 'meta'); if (adLabel) sessionStorage.setItem('bsh_ad', adLabel); } catch (e) {} }
   }
+  function adName() {
+    if (landedFromAd) return adLabel;
+    if (!hasConsent()) return '';
+    try { return sessionStorage.getItem('bsh_ad') || ''; } catch (e) { return ''; }
+  }
+  function adTag() { if (!cameFromAd()) return ''; var n = adName(); return ' (Meta ad' + (n ? ': ' + n : '') + ')'; }
   function cameFromAd() {
     if (landedFromAd) return true;
     if (!hasConsent()) return false;
@@ -451,7 +462,7 @@
     var cvm = contactVal();
     var msg = 'Hi Barki Sofa Hub, I\'d like to order — here are my details:\n\n*Name:* ' + cvm.name + '\n*Postcode:* ' + cvm.postcode + '\n*' + (bpv && !isOptionSofa(sofa) ? 'Bed' : 'Sofa') + ':* ' + sofa +
       '\n' + (bpv ? ('*' + (isOptionSofa(sofa) ? 'Option' : 'Size') + ':* ' + state.bed + '\n') : (sizeLine + '\n')) + colourLine + extrasLine + asmLine + totalLine +
-      '\n\n_Sent via the website' + (cameFromAd() ? ' (Meta ad)' : '') + '_';
+      '\n\n_Sent via the website' + adTag() + '_';
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
 
     // Report the lead first, then open WhatsApp in a new tab (this page stays open, so the Pixel finishes sending).
@@ -481,7 +492,7 @@
     e.preventDefault();
     var sofa = state.product || '';
     var msg = 'Hi Barki Sofa Hub, ' + (sofa ? ('I\'m interested in the ' + sofa + '. Can you help?') : 'I have a question about your sofas.') +
-      '\n\n_Sent via the website' + (cameFromAd() ? ' (Meta ad)' : '') + '_';
+      '\n\n_Sent via the website' + adTag() + '_';
     metaEvent('Contact', { content_name: (sofa || 'Website') + ' (skipped form)' });
     gaEvent('whatsapp_click', { method: 'skip', sofa_name: sofa });
     openWhatsApp('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg));
