@@ -125,6 +125,10 @@
     return a ? [{ k: 'arm', n: a.n, p: a.p, img: a.img, tag: 'Complete the look' }].concat(EXTRAS) : EXTRAS;
   }
   function gbp(n) { return '£' + Number(n).toLocaleString('en-GB'); }
+  /* Christmas offer: £50 off every item (sofa, bed, armchair, footstool, table) until the end of 25 Dec 2026 UK time.
+     barki-xmas.js shows it on the page; this part takes it off the order form total and the WhatsApp message. */
+  var XMAS_OFF = 50, XMAS_END = Date.UTC(2026, 11, 26, 0, 0, 0);
+  function xmasOn() { return Date.now() < XMAS_END; }
   function extraPrice(x, sofaName) {
     var s = SOFA_PRICES[sofaName] || {};
     if (x.k === 'lilly-stool' && s.stool) return s.stool;
@@ -306,7 +310,9 @@
       extrasFor(sofa).forEach(function (x) { if (state.extras.indexOf(x.k) !== -1) { total += extraPrice(x, sofa); parts.push(x.n + ' ' + gbp(extraPrice(x, sofa))); } });
       if (state.assembly) { total += ASSEMBLY.p; parts.push(ASSEMBLY.n + ' ' + gbp(ASSEMBLY.p)); }
       var cust = state.size === 'custom' && !bp;
-      totalEl.innerHTML = '<span>' + parts.join(' + ') + (cust ? '<br><small>Custom size \u2013 we\'ll confirm your exact price</small>' : '') + '</span><b>' + (cust ? 'from ' : '') + gbp(total) + '</b>';
+      var xItems = 1 + extrasFor(sofa).filter(function (x) { return state.extras.indexOf(x.k) !== -1; }).length;
+      var xOff = xmasOn() ? XMAS_OFF * xItems : 0;
+      totalEl.innerHTML = '<span>' + parts.join(' + ') + (xOff ? '<br><small style="color:#A3262A;font-weight:700">\ud83c\udf84 Christmas offer: ' + gbp(xOff) + ' off (' + gbp(XMAS_OFF) + ' per item)</small>' : '') + (cust ? '<br><small>Custom size \u2013 we\'ll confirm your exact price</small>' : '') + '</span><b>' + (xOff ? '<s style="opacity:.5;font-size:.8em;margin-right:6px">' + gbp(total) + '</s>' : '') + (cust ? 'from ' : '') + gbp(total - xOff) + '</b>';
       totalEl.hidden = false;
     } else { totalEl.hidden = true; totalEl.innerHTML = ''; }
   }
@@ -456,7 +462,10 @@
     if (sp) {
       var tot = sp.p; chosenX.forEach(function (x) { tot += extraPrice(x, sofa); });
       if (state.assembly) tot += ASSEMBLY.p;
+      var xOffM = xmasOn() ? XMAS_OFF * (1 + chosenX.length) : 0;
+      tot -= xOffM;
       totalLine = (state.size === 'custom' && !bpv) ? ('\n*Price:* from ' + gbp(tot) + ' (custom size \u2013 please confirm my exact price)') : ('\n*Total:* ' + gbp(tot) + ' (pay on delivery)');
+      if (xOffM) totalLine += '\n*Christmas offer:* ' + gbp(xOffM) + ' off applied \u2705';
     }
     var cvm = contactVal();
     var msg = 'Hi Barki Sofa Hub, I\'d like to order — here are my details:\n\n' + (cvm.name ? '*Name:* ' + cvm.name + '\n' : '') + (cvm.postcode ? '*Postcode:* ' + cvm.postcode + '\n' : '') + '*' + (bpv && !isOptionSofa(sofa) ? 'Bed' : 'Sofa') + ':* ' + sofa +
@@ -627,4 +636,14 @@
     s.src = 'barki-wa.js'; s.async = true;
     document.head.appendChild(s);
   } catch (e) { /* the WhatsApp button is optional - never break the page */ }
+})();
+
+/* Christmas offer (£50 off every item until 25 Dec 2026) lives in barki-xmas.js. Loading it here puts it on every page. */
+(function () {
+  try {
+    if (Date.now() >= Date.UTC(2026, 11, 26, 0, 0, 0)) return;
+    var s = document.createElement('script');
+    s.src = 'barki-xmas.js'; s.async = true;
+    document.head.appendChild(s);
+  } catch (e) { /* the offer bar is optional - never break the page */ }
 })();

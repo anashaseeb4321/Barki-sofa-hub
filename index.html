@@ -2199,12 +2199,16 @@ footer .foot-links a:hover::before{width:100%}
   const num = v => Number(String(v).replace(/,/g,''));
   const gbp = n => '£' + n.toLocaleString('en-GB');
   function chosenAddons(){ return [...selAddons].map(k => ADDONS.find(a=>a.key===k)).filter(Boolean); }
+  /* Christmas offer: £50 off every item until the end of 25 Dec 2026 (UK time). Same rule as barki-lead.js. */
+  function xmasOff(p){ return (Date.now() < Date.UTC(2026,11,26,0,0,0) && p && !p.tiers) ? 50 * (1 + chosenAddons().length) : 0; }
   function addonTotal(p){ return num(p.price) + chosenAddons().reduce((t,a)=>t + num(addonPrice(p,a)), 0); }
   function renderTotal(p){
     const box = document.getElementById('dTotal');
     if(!p || p.tiers){ box.hidden = true; box.innerHTML = ''; return; }
     const lines = [`${p.name} ${gbp(num(p.price))}`].concat(chosenAddons().map(a=>`+ ${a.name} ${gbp(num(addonPrice(p,a)))}`));
-    box.innerHTML = `<div class="d-total__lines"><b>Your total</b><br>${lines.join('<br>')}</div><div class="d-total__sum">${gbp(addonTotal(p))}</div>`;
+    const xo = xmasOff(p);
+    if(xo) lines.push(`<span style="color:#A3262A;font-weight:700">\ud83c\udf84 Christmas offer \u2212${gbp(xo)}</span>`);
+    box.innerHTML = `<div class="d-total__lines"><b>Your total</b><br>${lines.join('<br>')}</div><div class="d-total__sum">${gbp(addonTotal(p) - xo)}</div>`;
     box.hidden = false;
   }
 
@@ -2214,6 +2218,8 @@ footer .foot-links a:hover::before{width:100%}
       : `Hi Barki Sofa Hub, I'm interested in the ${p.name} (£${p.price}).`;
     const chosen = [...selAddons].map(k => ADDONS.find(a=>a.key===k)).filter(Boolean);
     if(chosen.length) msg += ` Add-ons: ${chosen.map(a=>`${a.name} (+£${addonPrice(p,a)})`).join(', ')}. Total: ${gbp(addonTotal(p))}.`;
+    const xo = xmasOff(p);
+    if(xo) msg += ` Christmas offer: ${gbp(xo)} off applied (£50 per item).`;
     msg += ` Please share fabric options and delivery details.`;
     return `https://wa.me/${WAP}?text=${encodeURIComponent(msg)}`;
   }
