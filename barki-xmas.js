@@ -33,9 +33,13 @@
     var t = document.querySelector('.topbar');
     if (!t || t.classList.contains('bx-bar')) return;
     t.classList.add('bx-bar');
+    t.style.cursor = 'pointer';
+    t.setAttribute('role', 'link');
+    t.setAttribute('title', 'See all Christmas prices');
+    t.addEventListener('click', function () { location.href = 'christmas-sofa-offer.html'; });
     t.innerHTML =
-      '<span class="bx-long">🎄 <b>Christmas offer: £' + OFF + ' off every item</b> until 25 Dec &nbsp;•&nbsp; Free delivery &nbsp;•&nbsp; Pay on delivery</span>' +
-      '<span class="bx-short">🎄 <b>£' + OFF + ' off every item</b> until 25 Dec · Pay on delivery</span>';
+      '<span class="bx-long">🎄 <b>Christmas offer: £' + OFF + ' off every item</b> until 25 Dec &nbsp;•&nbsp; Free delivery &nbsp;•&nbsp; <u>See all Christmas prices</u></span>' +
+      '<span class="bx-short">🎄 <b>£' + OFF + ' off every item</b> until 25 Dec · <u>See prices</u></span>';
   }
 
   /* ---------- 2. Prices ---------- */
