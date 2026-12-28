@@ -6,7 +6,7 @@
   var wrap=document.createElement("div");wrap.id="bsh-root";wrap.innerHTML="<button id=\"bsh-btn\" aria-label=\"Ask us – open the Barki Sofa Helper\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2-.2 1.4-.9 2.7-2 3.6 2 .1 3.9-.6 5.3-1.8 1.2.4 2.4.6 3.7.6 5.5 0 10-3.9 10-8.6S17.5 3 12 3zm-4.5 9.9a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4.5 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4.5 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6z\"/></svg><span class=\"bsh-lbl\">Ask us</span></button>\n<div id=\"bsh-nudge\"><button class=\"bsh-x\" aria-label=\"Close\">×</button><b>Need help choosing a sofa?</b>Prices, sizes, delivery – ask here 😊</div>\n<div id=\"bsh-panel\" role=\"dialog\" aria-label=\"Barki Sofa Helper\">\n  <div class=\"bsh-head\">\n    <span class=\"bsh-dot\">🛋️</span>\n    <div class=\"bsh-t\"><b>Barki Sofa Helper</b><span>Instant answers · Order on WhatsApp</span></div>\n    <button id=\"bsh-home\" aria-label=\"Back to start\" title=\"Start again\">⌂</button>\n    <button id=\"bsh-close\" aria-label=\"Close\">×</button>\n  </div>\n  <div class=\"bsh-body\" id=\"bsh-body\"></div>\n  <form class=\"bsh-foot\" id=\"bsh-form\">\n    <input id=\"bsh-input\" type=\"text\" placeholder=\"Type your question…\" autocomplete=\"off\">\n    <button type=\"submit\" aria-label=\"Send\">➤</button>\n  </form>\n</div>";document.body.appendChild(wrap);
 
   var WA = "447424333739";
-  var MAPS = "https://maps.app.goo.gl/Fiq3ZexiZFX8ZsPo7";
+  var MAPS = "https://www.google.com/maps/search/?api=1&query=Glenfield+Business+Park+Philips+Road+Blackburn+BB1+5PF";
   var NOTE = '<span class="bsh-note">Prices may change – we\'ll confirm yours on WhatsApp.</span>';
 
   // Every answer: label, keywords (for typed questions), html, follow-up topics, WhatsApp message
@@ -18,7 +18,7 @@
       html:"<b>Corner sofas</b> (240 × 240 cm unless shown):<ul><li>Verona, Harrison, Olympia, Lilly Alaska, Lilly Corner – <b>£699</b></li><li>Verona 7 Seater Corner – <b>£899</b></li><li>Lilly L-Shape – <b>£649</b></li><li>Lilly Chaise – <b>£729</b></li><li>Ashton Corner – <b>£749</b> · Ashton Sofa – <b>£799</b></li><li>Borius Corner (260 × 260) – <b>£949</b> · 6 seater <b>£1,069</b></li><li>Madrid Corner (260 × 260) – <b>£999</b></li><li>Lilly Fixed Seat 5 seater corner – <b>£999</b></li></ul>Footstools and coffee tables are not included."+NOTE,
       next:["sizes","colours","delivery"],wa:"Hi! I'm interested in a corner sofa."},
     p_ushape:{label:"U-shape sofas",kw:["u shape","u-shape","ushape","bishop","big family","large"],
-      html:"<b>U-shape sofas</b>:<ul><li>U-Shape – <b>£649</b></li><li>Bishop Mini U-Shape – <b>£649</b> (330 cm middle, 194 cm sides)</li><li>Lilly U-Shape – <b>£849</b> (310 cm middle, 190 cm sides)</li></ul>Great for big families. Footstools are not included."+NOTE,
+      html:"<b>U-shape sofas</b>:<ul><li>U-Shape – <b>£649</b></li><li>Bishop Mini U-Shape – <b>£649</b> (330 cm middle, 194 cm sides)</li><li>Lilly U-Shape – <b>£849</b> (290 cm middle, 160 cm sides)</li></ul>Great for big families. Footstools are not included."+NOTE,
       next:["sizes","colours","delivery"],wa:"Hi! I'm interested in a U-shape sofa."},
     p_sets:{label:"3+2 sofa sets",kw:["for both","both sofas","3 and 2","3 & 2","3+2","2+3","3 + 2","set","three seater","two seater","3 seater","2 seater","chesterfield","aurelia"],
       html:"<b>3+2 sets</b> – <b>the price is for both sofas</b>, the 3 seater and the 2 seater together:<ul><li>Harrison, Lilly Alaska, Olympia – <b>£699</b></li><li>Ashton Scatter Back – <b>£749</b></li><li>Lilly 2+3 – <b>£799</b></li><li>Aurelia Chesterfield – <b>£899</b></li><li>Chesterfield, Madrid, Lilly Fixed Seat – <b>£999</b></li><li>Chesterfield 3+2+1 – <b>£1,299</b></li><li>Chesterfield 4+3+2 – <b>£1,749</b> fabric / <b>£1,849</b> leather</li></ul>Want just one sofa? The Lilly 3 Seater is <b>£399</b> and the Borius 2 Seater with footstool is <b>£369</b>."+NOTE,
@@ -37,7 +37,7 @@
       next:["prices","delivery"],wa:"Hi! I'd like to add a footstool or coffee table."},
 
     sizes:{label:"📏 Sizes",kw:["size","sizes","measurement","measurements","dimension","dimensions","how big","width","wide","depth","deep","height","tall","cm","fit"],
-      html:"<b>Standard sizes</b>:<ul><li>Verona, Olympia, Harrison: 3 seater <b>195 cm</b>, 2 seater <b>168 cm</b></li><li>Lilly models: 3 seater <b>185 cm</b>, 2 seater <b>157 cm</b></li><li>Chesterfield, Aurelia, Ashton, Madrid: 3 seater <b>220 cm</b>, 2 seater <b>187 cm</b></li><li>Corners: <b>240 × 240 cm</b> (Verona, Olympia, Harrison, Lilly) or <b>260 × 260 cm</b> (Chesterfield family, Borius)</li><li>U-shapes: about <b>310 cm</b> middle, <b>190 cm</b> sides</li><li>Every sofa is <b>85 cm deep</b></li><li>Height: 71 cm with no legs, 76 cm on short legs, 81 cm on tall legs</li></ul>",
+      html:"<b>Standard sizes</b>:<ul><li>Verona, Olympia, Harrison: 3 seater <b>195 cm</b>, 2 seater <b>168 cm</b></li><li>Lilly models: 3 seater <b>185 cm</b>, 2 seater <b>157 cm</b></li><li>Chesterfield, Aurelia, Ashton, Madrid: 3 seater <b>220 cm</b>, 2 seater <b>187 cm</b></li><li>Corners: <b>240 × 240 cm</b> (Verona, Olympia, Harrison, Lilly) or <b>260 × 260 cm</b> (Chesterfield family, Borius)</li><li>U-Shape: <b>310 cm</b> middle, <b>190 cm</b> sides</li><li>Lilly U-Shape: <b>290 cm</b> middle, <b>160 cm</b> sides</li><li>Every sofa is <b>85 cm deep</b></li><li>Height: 71 cm with no legs, 76 cm on short legs, 81 cm on tall legs</li></ul>",
       next:["custom","prices","colours"],wa:"Hi! I have a question about sofa sizes."},
     custom:{label:"✂️ Custom size",kw:["custom","own size","my size","bigger","smaller","longer","shorter","extra seat","made to measure","my measurements","resize"],
       html:"Yes – every sofa is <b>made to order</b>, so we can make it to your size.<ul><li><b>Small size changes are free</b></li><li>Bigger changes, like adding an extra seat (about 56 cm), cost a little extra</li></ul>Send us your measurements on WhatsApp and we'll give you an exact price.",
@@ -48,7 +48,7 @@
       next:["showroom","prices","delivery"],wa:"Hi! Can you send me fabric and colour options?"},
 
     delivery:{label:"🚚 Delivery",kw:["deliver","delivery","deliveries","when","how long","how fast","quick","days","christmas","area","postcode","post code","london","manchester","birmingham","where do you deliver","ship","shipping","assemble","assembly","carry","install"],
-      html:"<ul><li>🚚 <b>Free delivery</b> – carried into your room and <b>assembled free</b></li><li>⏱ <b>2–3 working days</b> once your fabric and colour are confirmed</li><li>📍 We deliver up to about <b>300–350 km from Blackburn</b> – London included</li><li>🎄 Order now and have it well before Christmas</li><li>No deliveries on Sundays</li></ul>Send us your postcode on WhatsApp and we'll confirm your delivery date.",
+      html:"<ul><li>🚚 <b>Free delivery</b> – carried into your room and <b>assembled free</b></li><li>⏱ <b>2–3 working days</b> once your fabric and colour are confirmed</li><li>📍 We deliver up to about <b>300–350 km from Blackburn</b> – London included</li><li>No deliveries on Sundays or Mondays</li></ul>Send us your postcode on WhatsApp and we'll confirm your delivery date.",
       next:["payment","old","prices"],wa:"Hi! Do you deliver to my area? My postcode is: "},
     old:{label:"♻️ Old sofa removal",kw:["old sofa","remove","removal","take away","dispose","get rid"],
       html:"Yes, our delivery team can take your old sofa away. The driver sets the price on the day, depending on how many pieces there are.",
@@ -59,7 +59,7 @@
       next:["delivery","guarantee","order"],wa:"Hi! I have a question about payment."},
 
     showroom:{label:"📍 Showroom",kw:["where are you based","where are u","where r u","based","showroom","visit","see it","shop","store","address","where are you","location","located","blackburn","open","opening","hours","times","come in","sit on"],
-      html:"You're welcome to visit our showroom and see the sofas in person 😊<br><br><b>Unit 5, Roe Lee Business Park<br>Whalley New Road, Blackburn BB1 9SU</b><br><br>🕙 <b>Monday – Saturday, 10am – 10pm</b><br>Closed on Sunday<br><br><a href=\""+MAPS+"\" target=\"_blank\" rel=\"noopener\">Open in Google Maps →</a>",
+      html:"You're welcome to visit our showroom and see the sofas in person 😊<br><br><b>Unit BZ3, Glenfield Business Park<br>Philips Road, Blackburn BB1 5PF</b><br><br>🕙 <b>Monday – Saturday, 10am – 10pm</b><br>Closed on Sunday<br><br>Please <b>message us before you visit</b>, so we can be ready for you.<br><br><a href=\""+MAPS+"\" target=\"_blank\" rel=\"noopener\">Open in Google Maps →</a>",
       next:["colours","delivery"],wa:"Hi! I'd like to visit your showroom."},
 
     guarantee:{label:"🛡 Guarantee & cancelling",kw:["guarantee","warranty","quality","frame","last","return","returns","refund","cancel","cancellation","broken","damage","problem"],
@@ -98,9 +98,9 @@
   T.deals={label:"🏷 Offers",kw:["discount","offer","offers","deal","deals","sale","cheaper","black friday","promo","code","coupon","voucher","price match"],
     html:"Our prices are already low because there's no middleman markup and nothing to pay up front.<br><br>Message us on WhatsApp to ask about any current offers 😊",
     next:["prices","best"],wa:"Hi! Do you have any offers at the moment?"};
-  T.xmas={label:"🎄 Christmas",kw:["christmas","xmas","before christmas","new year","holiday","festive"],
-    html:"Yes! 🎄 We deliver in <b>2–3 working days</b> once your fabric and colour are confirmed, so there's still time to have your new sofa before Christmas.<br><br>We also deliver between Christmas and New Year as normal.",
-    next:["delivery","order"],wa:"Hi! I'd like a sofa delivered before Christmas."};
+  T.xmas={label:"📅 Need it by a date?",kw:["christmas","xmas","before christmas","new year","holiday","festive","by a date","deadline","moving in"],
+    html:"We deliver in <b>2–3 working days</b> once your fabric and colour are confirmed. If you need your sofa by a certain day, tell us on WhatsApp and we'll check it for you before you order.<br><br>Our Christmas offer has now ended, so our normal prices apply.",
+    next:["delivery","order"],wa:"Hi! I need a sofa by this date: "};
   T.access={label:"🚪 Stairs & access",kw:["stairs","upstairs","floor","lift","narrow","doorway","door","hallway","fit through","access","flat on"],
     html:"Our team carries the sofa into your room and assembles it there, and corner sofas come in sections.<br><br>If you have narrow stairs or a tight doorway, send us the measurements on WhatsApp and we'll check it fits before we make it.",
     next:["delivery","sizes"],wa:"Hi! Will a sofa fit through my door/stairs? Measurements: "};
@@ -131,7 +131,7 @@
     {n:"Lilly Fixed Seat corner",p:999,s:"medium",c:0,b:2},
     {n:"U-Shape (310 cm)",p:649,s:"big",c:0,b:1},
     {n:"Bishop Mini U-Shape (330 cm)",p:649,s:"big",c:0},
-    {n:"Lilly U-Shape (310 cm)",p:849,s:"big",c:0,b:1},
+    {n:"Lilly U-Shape (290 cm)",p:849,s:"big",c:0,b:1},
     {n:"Verona 7 Seater Corner",p:899,s:"big",c:0},
     {n:"Madrid 6 seater corner",p:1000,s:"big",c:1},
     {n:"Borius 6 seater corner",p:1069,s:"big",c:0},
@@ -188,7 +188,7 @@
     html:"Our sofas are made in <b>fabric</b> – 8 fabrics and 93 colours. The <b>Chesterfield 4+3+2 set</b> is also available in leather for <b>£1,849</b>.",
     next:["colours","p_sets"],wa:"Hi! I'm interested in a leather sofa."};
   T.trust={label:"🤝 Can I trust you?",kw:["trustpilot","trust pilot","safe to pay","is it safe","trust","legit","genuine","scam","real company","safe to buy","reviews","review","reliable"],
-    html:"Totally fair question 😊<ul><li>You pay <b>nothing up front</b> – only on delivery, after you've seen your sofa and you're happy</li><li>Our showroom is at <b>Unit 5, Roe Lee Business Park, Blackburn BB1 9SU</b> – you can visit</li><li>Your legal rights under the Consumer Rights Act apply in full</li></ul>Our reviews are on our <b>Google</b> profile – we don't have a Trustpilot page, so reviews there are about a different company.",
+    html:"Totally fair question 😊<ul><li>You pay <b>nothing up front</b> – only on delivery, after you've seen your sofa and you're happy</li><li>Our showroom is at <b>Unit BZ3, Glenfield Business Park, Blackburn BB1 5PF</b> – you can visit, just message us first</li><li>Your legal rights under the Consumer Rights Act apply in full</li></ul>Our reviews are on our <b>Google</b> profile – we don't have a Trustpilot page, so reviews there are about a different company.",
     next:["payment","showroom","guarantee"],wa:"Hi! I'd like to know more before I order."};
   T.photo={label:"📷 Copy a sofa from a photo",kw:["photo","picture","pic","this one","like this","same as","similar","copy","another shop","seen somewhere","instagram","tiktok","pinterest"],
     html:"Send us the photo on WhatsApp! We'll tell you honestly whether we can make it, or which of our sofas is the closest match, with a price.",

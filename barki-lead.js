@@ -90,7 +90,7 @@
   }
 
   /* Sofa prices for the order form total (same as the website). Footstool and coffee table prices can differ per sofa. */
-  var SOFA_PRICES = {"Chesterfield 3 Seater Pull-Out Sofa Bed":{"p":1049},"Chesterfield 3+2 Sofa Bed Set":{"p":1049},"Chesterfield Corner Sofa Bed":{"p":1049},"Chesterfield Chaise Sofa Bed":{"p":1049},"Chesterfield Sofa Bed":{"p":1049},"U-Shape Sofa":{"p":649},"Bishop Mini U-Shape Sofa":{"p":649},"Lilly Corner Sofa":{"p":699},"Ashton Corner Sofa":{"p":749},"Lilly 2+3 Seater Sofa":{"p":799},"Lilly U-Shape Sofa":{"p":849},"Lilly L-Shape Sofa":{"p":649},"Chesterfield 3+2 Sofa":{"p":999},"Chesterfield 4+3+2 Sofa Set":{"p":1749},"Ashton Sofa":{"p":799},"Harrison Corner Sofa":{"p":699},"Harrison 2+3 Seater Sofa":{"p":699},"Olympia Corner Sofa":{"p":699},"Verona Corner Sofa":{"p":699},"Olympia 2+3 Seater Sofa":{"p":699},"Lilly Fixed Seat Sofa":{"p":999},"Lilly Chaise":{"p":729},"Borius Sofa":{"p":949},"Madrid Sofa":{"p":999},"Ashton Scatter Back Sofa":{"p":749},"Lilly Alaska Sofa":{"p":699},"Aurelia Chesterfield Sofa":{"p":899},"Lilly 3 Seater on its own":{"p":399},"Borius 2 Seater with Footstool":{"p":369},"Ashwin Armchair":{"p":300},"Lilly Armchair":{"p":350},"Verona Armchair":{"p":300},"Madrid Armchair":{"p":450},"Olympia Chesterfield Armchair":{"p":450},"Ashton Armchair":{"p":400}};
+  var SOFA_PRICES = {"Chesterfield 3 Seater Pull-Out Sofa Bed":{"p":1049},"Chesterfield 3+2 Sofa Bed Set":{"p":1049},"Chesterfield Corner Sofa Bed":{"p":1049},"Chesterfield Chaise Sofa Bed":{"p":1049},"Chesterfield Sofa Bed":{"p":1049},"U-Shape Sofa":{"p":649},"Bishop Mini U-Shape Sofa":{"p":649},"Lilly Corner Sofa":{"p":699},"Ashton Corner Sofa":{"p":749},"Lilly 2+3 Seater Sofa":{"p":799},"Lilly U-Shape Sofa":{"p":849},"Lilly L-Shape Sofa":{"p":649},"Chesterfield 3+2 Sofa":{"p":999},"Chesterfield 4+3+2 Sofa Set":{"p":1749},"Ashton Sofa":{"p":799},"Harrison Corner Sofa":{"p":699},"Harrison 2+3 Seater Sofa":{"p":699},"Olympia Corner Sofa":{"p":699},"Verona Corner Sofa":{"p":699},"Olympia 2+3 Seater Sofa":{"p":699},"Lilly Fixed Seat Sofa":{"p":999},"Lilly Chaise":{"p":729},"Borius Sofa":{"p":949},"Borius Corner Sofa":{"p":949},"Square Glass-Top Coffee Table":{"p":199},"Chesterfield Glass-Top Coffee Table":{"p":249},"Round Ottoman Coffee Table":{"p":299},"Footstool":{"p":119},"Fixed Seat Stool":{"p":99},"Madrid Sofa":{"p":999},"Ashton Scatter Back Sofa":{"p":749},"Lilly Alaska Sofa":{"p":699},"Aurelia Chesterfield Sofa":{"p":899},"Lilly 3 Seater on its own":{"p":399},"Borius 2 Seater with Footstool":{"p":369},"Ashwin Armchair":{"p":300},"Lilly Armchair":{"p":350},"Verona Armchair":{"p":300},"Madrid Armchair":{"p":450},"Olympia Chesterfield Armchair":{"p":450},"Ashton Armchair":{"p":400}};
   /* Sofas sold in several versions: the form asks which one and shows its price. */
   var OPTION_PRICES = {"Chesterfield 3+2 Sofa Bed Set": [["3 seater sofa bed + 2 seater sofa, gold trim", 1049], ["3 seater sofa bed + 2 seater sofa, chrome trim", 1049]], "Chesterfield Chaise Sofa Bed": [["Chaise on the left (left-hand facing), gold trim", 1049], ["Chaise on the left (left-hand facing), chrome trim", 1049], ["Chaise on the right (right-hand facing), gold trim", 1049], ["Chaise on the right (right-hand facing), chrome trim", 1049]], "Chesterfield Corner Sofa Bed": [["5 seater corner, 260 \u00d7 260 cm, gold trim", 1049], ["5 seater corner, 260 \u00d7 260 cm, chrome trim", 1049]], "Chesterfield Sofa Bed": [["5 seater corner, 260 \u00d7 260 cm, gold trim", 1049], ["5 seater corner, 260 \u00d7 260 cm, chrome trim", 1049], ["Corner with chaise, 260 \u00d7 260 cm, gold trim", 1049], ["Corner with chaise, 260 \u00d7 260 cm, chrome trim", 1049], ["3 seater + 2 seater set, gold trim", 1049], ["3 seater + 2 seater set, chrome trim", 1049]], "Madrid Sofa": [["5 seater corner, 260 \u00d7 260 cm", 999], ["5 seater corner + coffee table", 1199], ["6 seater corner, 260 \u00d7 310 cm", 1000], ["7 seater corner, 310 \u00d7 310 cm", 1150], ["3 seater + 2 seater set", 999]], "Chesterfield 3+2 Sofa": [["3 seater + 2 seater set", 999], ["Full set 3+2+1 with coffee table", 1299]]};
   var BED_PRICES = {"Lilly Fluted Bed":[["3ft Single",349],["4ft Small Double",390],["4ft6 Double",390],["5ft King",420],["6ft Superking",490]],"Lilly Arched Bed":[["3ft Single",349],["4ft Small Double",390],["4ft6 Double",390],["5ft King",420],["6ft Superking",490]],"Chesterfield Bed":[["3ft Single",359],["4ft Small Double",370],["4ft6 Double",380],["5ft King",410],["6ft Superking",460]],"Ashton Bed":[["3ft Single",429],["4ft Small Double",480],["4ft6 Double",500],["5ft King",550],["6ft Superking",610]],"Sunburst Bed":[["3ft Single",479],["4ft Small Double",510],["4ft6 Double",510],["5ft King",550],["6ft Superking",590]],"Aurelia Bed":[["3ft Single",489],["4ft Small Double",530],["4ft6 Double",530],["5ft King",580],["6ft Superking",650]],"Ambassador Bed":[["3ft Single",579],["4ft Small Double",650],["4ft6 Double",670],["5ft King",730],["6ft Superking",780]]};
@@ -112,7 +112,7 @@
     olychest:{ n: 'Matching Olympia Chesterfield Armchair', p: 450, img: 'images/olympia-chesterfield-armchair/olympia-chesterfield-armchair-1-480.webp' }
   };
   var ARM_FOR = {
-    'Verona Corner Sofa': 'verona', 'U-Shape Sofa': 'verona', 'Bishop Mini U-Shape Sofa': 'verona', 'Borius Sofa': 'verona', 'Borius 2 Seater with Footstool': 'verona',
+    'Verona Corner Sofa': 'verona', 'U-Shape Sofa': 'verona', 'Bishop Mini U-Shape Sofa': 'verona', 'Borius Sofa': 'verona', 'Borius Corner Sofa': 'verona', 'Borius 2 Seater with Footstool': 'verona',
     'Lilly Corner Sofa': 'lilly', 'Lilly 2+3 Seater Sofa': 'lilly', 'Lilly U-Shape Sofa': 'lilly', 'Lilly L-Shape Sofa': 'lilly', 'Lilly Chaise': 'lilly',
     'Lilly Alaska Sofa': 'lilly', 'Lilly Fixed Seat Sofa': 'lilly', 'Lilly 3 Seater on its own': 'lilly',
     'Madrid Sofa': 'madrid', 'Chesterfield Sofa Bed': 'madrid', 'Chesterfield Corner Sofa Bed': 'madrid', 'Chesterfield Chaise Sofa Bed': 'madrid', 'Chesterfield 3+2 Sofa Bed Set': 'madrid', 'Chesterfield 3 Seater Pull-Out Sofa Bed': 'madrid',
@@ -122,7 +122,9 @@
   };
   function extrasFor(sofaName) {
     var a = ARMCHAIRS[ARM_FOR[sofaName]];
-    return a ? [{ k: 'arm', n: a.n, p: a.p, img: a.img, tag: 'Complete the look' }].concat(EXTRAS) : EXTRAS;
+    /* On a table or stool page, don't offer the same item again as an extra. */
+    var list = EXTRAS.filter(function (x) { return x.n !== sofaName; });
+    return a ? [{ k: 'arm', n: a.n, p: a.p, img: a.img, tag: 'Complete the look' }].concat(list) : list;
   }
   function gbp(n) { return '£' + Number(n).toLocaleString('en-GB'); }
   /* Christmas offer: £50 off every item (sofa, bed, armchair, footstool, table) until the end of 25 Dec 2026 UK time.
@@ -204,7 +206,7 @@
      This is the single source of truth for sizes shown in the form. */
   var SOFA_SIZES = {
     'U-Shape Sofa': '310 cm middle, 190 cm sides',
-    'Lilly U-Shape Sofa': '310 cm middle, 190 cm sides',
+    'Lilly U-Shape Sofa': '290 cm middle, 160 cm sides',
     'Lilly Corner Sofa': '240 \u00d7 240 cm',
     'Lilly L-Shape Sofa': '240 \u00d7 240 cm',
     'Harrison Corner Sofa': '240 \u00d7 240 cm',
@@ -213,10 +215,11 @@
     'Ashton Sofa': '240 \u00d7 240 cm',
     'Ashton Corner Sofa': '260 \u00d7 260 cm',
     'Borius Sofa': '260 \u00d7 260 cm',
+    'Borius Corner Sofa': '260 \u00d7 260 cm',
     'Lilly 2+3 Seater Sofa': '3 seater 185 cm, 2 seater 157 cm',
     'Lilly Fixed Seat Sofa': '3 seater 185 cm, 2 seater 157 cm',
     'Lilly Alaska Sofa': '3 seater 185 cm, 2 seater 157 cm',
-    'Lilly Chaise': '3 seater 185 cm, 2 seater 157 cm',
+    'Lilly Chaise': '152 cm wide, 160 cm chaise',
     'Lilly 3 Seater on its own': '185 cm wide',
     'Harrison 2+3 Seater Sofa': '3 seater 195 cm, 2 seater 168 cm',
     'Olympia 2+3 Seater Sofa': '3 seater 195 cm, 2 seater 168 cm',
@@ -451,7 +454,7 @@
     } else {
       var std = sizeFor(sofa);
       sizeLine = std
-        ? ('*Measurements:* Standard \u2014 ' + std + SIZE_SUFFIX)
+        ? ('*Measurements:* Standard \u2014 ' + std + (/Armchair/.test(sofa) ? '' : SIZE_SUFFIX))
         : '*Measurements:* Your standard sizes \u2014 please share the measurements';
     }
     var extrasLine = '', chosenX = extrasFor(sofa).filter(function (x) { return state.extras.indexOf(x.k) !== -1; });
@@ -468,7 +471,7 @@
       if (xOffM) totalLine += '\n*Christmas offer:* ' + gbp(xOffM) + ' off applied \u2705';
     }
     var cvm = contactVal();
-    var msg = 'Hi Barki Sofa Hub, I\'d like to order — here are my details:\n\n' + (cvm.name ? '*Name:* ' + cvm.name + '\n' : '') + (cvm.postcode ? '*Postcode:* ' + cvm.postcode + '\n' : '') + '*' + (bpv && !isOptionSofa(sofa) ? 'Bed' : 'Sofa') + ':* ' + sofa +
+    var msg = 'Hi Barki Sofa Hub, I\'d like to order — here are my details:\n\n' + (cvm.name ? '*Name:* ' + cvm.name + '\n' : '') + (cvm.postcode ? '*Postcode:* ' + cvm.postcode + '\n' : '') + '*' + (bpv && !isOptionSofa(sofa) ? 'Bed' : /Table|stool/i.test(sofa) && !/with Footstool/.test(sofa) ? 'Item' : 'Sofa') + ':* ' + sofa +
       '\n' + (bpv ? ('*' + (isOptionSofa(sofa) ? 'Option' : 'Size') + ':* ' + state.bed + '\n') : (sizeLine + '\n')) + colourLine + extrasLine + asmLine + totalLine +
       '\n\n_Sent via the website' + adTag() + '_';
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
