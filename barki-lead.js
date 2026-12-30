@@ -614,11 +614,12 @@
   } catch (e) { /* never let the reveal break the page */ }
 })();
 
+/* The ?v=<today's date> below makes browsers fetch the newest search, helper and WhatsApp files at least once a day. */
 /* Site search (the magnifying glass in the header) lives in barki-search.js. Loading it here puts it on every page. */
 (function () {
   try {
     var s = document.createElement('script');
-    s.src = 'barki-search.js'; s.async = true;
+    s.src = 'barki-search.js?v=' + new Date().toISOString().slice(0, 10); s.async = true;
     document.head.appendChild(s);
   } catch (e) { /* search is optional - never break the page */ }
 })();
@@ -627,7 +628,7 @@
 (function () {
   try {
     var s = document.createElement('script');
-    s.src = 'barki-helper.js'; s.async = true;
+    s.src = 'barki-helper.js?v=' + new Date().toISOString().slice(0, 10); s.async = true;
     document.head.appendChild(s);
   } catch (e) { /* the helper is optional - never break the page */ }
 })();
@@ -636,7 +637,7 @@
 (function () {
   try {
     var s = document.createElement('script');
-    s.src = 'barki-wa.js'; s.async = true;
+    s.src = 'barki-wa.js?v=' + new Date().toISOString().slice(0, 10); s.async = true;
     document.head.appendChild(s);
   } catch (e) { /* the WhatsApp button is optional - never break the page */ }
 })();
